@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET — Cinematic Streaming, Reimagined</title>
+  <meta name="description" content="VELVET is a premium streaming platform for original films and series. Curtain rises on a new way to watch — no clutter, just cinema." />
+  <meta name="keywords" content="streaming, movies, series, cinema, VELVET, watch online" />
+  <meta name="author" content="VELVET" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VELVET — Cinematic Streaming, Reimagined" />
+  <meta property="og:description" content="A premium streaming platform for original films and series. The curtain rises on a new way to watch." />
+  <meta property="og:image" content="https://picsum.photos/seed/velvet-hero/1200/630" />
+  <meta property="og:url" content="https://www.velvet-stream.example/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VELVET — Cinematic Streaming, Reimagined" />
+  <meta name="twitter:description" content="A premium streaming platform for original films and series." />
+  <meta name="twitter:image" content="https://picsum.photos/seed/velvet-hero/1200/630" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E50914'/%3E%3C/svg%3E" />
+
+  <!-- Speed up image loading -->
+  <link rel="preconnect" href="https://picsum.photos" crossorigin />
+  <link rel="preconnect" href="https://i.picsum.photos" crossorigin />
+  <link rel="dns-prefetch" href="https://picsum.photos" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Curtain Reveal Overlay (signature load animation) -->
+  <div class="curtain-overlay" id="curtainOverlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-mark">VELVET</div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg velvet-nav fixed-top" id="mainNav" aria-label="Primary navigation">
+      <div class="container-fluid px-3 px-lg-5">
+        <a class="navbar-brand velvet-logo" href="#main-content">
+          <span class="logo-mark"></span>VELVET
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars text-white"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#featured">Films</a></li>
+            <li class="nav-item"><a class="nav-link" href="#genres">Genres</a></li>
+            <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+          <form class="d-flex search-form" role="search" id="searchForm" autocomplete="off">
+            <label for="searchInput" class="visually-hidden">Search titles</label>
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input class="form-control search-input" type="search" id="searchInput"
+                   placeholder="Search titles, genres..." aria-label="Search titles" />
+            <div id="searchResults" class="search-results" role="listbox" aria-label="Search results"></div>
+          </form>
+          <button class="btn btn-velvet-outline ms-lg-3 mt-3 mt-lg-0" type="button">Sign In</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero" aria-label="Featured title">
+      <div class="hero-bg-wrap">
+        <div class="hero-bg" id="heroBg" style="background-image:url('https://picsum.photos/seed/velvet-hero-main/1280/720');"></div>
+      </div>
+      <div class="hero-gradient"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow fade-up">VELVET ORIGINAL FILM</p>
+        <h1 class="hero-title fade-up">The Hour of Quiet Fire</h1>
+        <div class="hero-meta fade-up">
+          <span class="badge-match">98% Match</span>
+          <span>2026</span>
+          <span class="badge-age">16+</span>
+          <span>2h 11m</span>
+          <span class="badge-hd">4K HDR</span>
+        </div>
+        <p class="hero-desc fade-up">A retired cryptographer is pulled back into the shadows of her own past
+          when a message she encoded thirty years ago resurfaces — and someone is willing to kill for the key.</p>
+        <div class="hero-actions fade-up">
+          <button class="btn btn-watch" type="button"><i class="fa-solid fa-play"></i> Watch Now</button>
+          <button class="btn btn-info-outline" type="button" data-bs-toggle="modal" data-bs-target="#infoModal">
+            <i class="fa-solid fa-circle-info"></i> More Info</button>
+          <button class="btn btn-icon-circle" type="button" aria-label="Add to favorites" data-fav-toggle>
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+      </div>
+      <button class="scroll-hint" type="button" aria-label="Scroll to browse" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </section>
+
+    <!-- ===================== FEATURED MOVIES ===================== -->
+    <section id="featured" class="rail-section" aria-labelledby="featured-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header">
+          <h2 id="featured-heading">Featured Films</h2>
+        </div>
+        <div class="rail" id="railFeatured" tabindex="0" aria-label="Featured films, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TRENDING NOW ===================== -->
+    <section class="rail-section" aria-labelledby="trending-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header">
+          <h2 id="trending-heading"><i class="fa-solid fa-fire trending-icon"></i> Trending Now</h2>
+          <div class="rail-filters" role="tablist" aria-label="Trending filter">
+            <button class="filter-chip active" data-filter="trending" data-scope="trending" type="button">All</button>
+            <button class="filter-chip" data-filter="genre" data-value="Drama" data-scope="trending" type="button">Drama</button>
+            <button class="filter-chip" data-filter="genre" data-value="Sci-Fi" data-scope="trending" type="button">Sci-Fi</button>
+            <button class="filter-chip" data-filter="genre" data-value="Thriller" data-scope="trending" type="button">Thriller</button>
+          </div>
+        </div>
+        <div class="rail" id="railTrending" tabindex="0" aria-label="Trending titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== POPULAR MOVIES ===================== -->
+    <section class="rail-section" aria-labelledby="popular-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="popular-heading">Popular on VELVET</h2></div>
+        <div class="rail" id="railPopular" tabindex="0" aria-label="Popular titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TOP RATED ===================== -->
+    <section class="rail-section" aria-labelledby="top-rated-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="top-rated-heading"><i class="fa-solid fa-star trending-icon"></i> Top Rated</h2></div>
+        <div class="rail" id="railTopRated" tabindex="0" aria-label="Top rated titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTINUE WATCHING ===================== -->
+    <section class="rail-section" aria-labelledby="continue-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="continue-heading">Continue Watching</h2></div>
+        <div class="rail" id="railContinue" tabindex="0" aria-label="Continue watching, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== RECENTLY ADDED ===================== -->
+    <section class="rail-section" aria-labelledby="recent-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="recent-heading">Recently Added</h2></div>
+        <div class="rail" id="railRecent" tabindex="0" aria-label="Recently added titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GENRES ===================== -->
+    <section id="genres" class="genres-section" aria-labelledby="genres-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="genres-heading">Browse by Genre</h2></div>
+        <div class="genre-grid" id="genreGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== SUBSCRIPTION PLANS ===================== -->
+    <section id="plans" class="plans-section" aria-labelledby="plans-heading">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow">Membership</p>
+          <h2 id="plans-heading">Choose your seat</h2>
+          <p class="section-sub">Cancel anytime. No commitments, no fine print.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="plan-card">
+              <h3>Balcony</h3>
+              <p class="plan-price">$8<span>/mo</span></p>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> HD available</li>
+                <li><i class="fa-solid fa-check"></i> Watch on 1 device</li>
+                <li><i class="fa-solid fa-check"></i> Unlimited films &amp; series</li>
+              </ul>
+              <button class="btn btn-velvet-outline w-100" type="button">Select (Demo)</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="plan-card plan-featured">
+              <span class="plan-tag">Most Popular</span>
+              <h3>Orchestra</h3>
+              <p class="plan-price">$14<span>/mo</span></p>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> Full HD available</li>
+                <li><i class="fa-solid fa-check"></i> Watch on 2 devices</li>
+                <li><i class="fa-solid fa-check"></i> Downloads included</li>
+              </ul>
+              <button class="btn btn-watch w-100" type="button">Select (Demo)</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="plan-card">
+              <h3>Private Box</h3>
+              <p class="plan-price">$20<span>/mo</span></p>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> 4K + HDR available</li>
+                <li><i class="fa-solid fa-check"></i> Watch on 4 devices</li>
+                <li><i class="fa-solid fa-check"></i> Spatial audio</li>
+              </ul>
+              <button class="btn btn-velvet-outline w-100" type="button">Select (Demo)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow">Questions</p>
+          <h2 id="faq-heading">Before the lights go down</h2>
+        </div>
+        <div class="accordion velvet-accordion" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH1">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                What is VELVET?
+              </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faqH1" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">VELVET is a streaming destination for original films and series, built around a single idea: fewer distractions, better stories. This is a portfolio demo and not a real subscription service.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                How much does VELVET cost?
+              </button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faqH2" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Plans range from $8–$20 a month in this demo. No payment is ever collected — every "Select" button here is illustrative only.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                Where can I watch?
+              </button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faqH3" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Anywhere this page loads — VELVET is fully responsive across desktop, tablet, and mobile, with layouts tuned for each.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                Can I cancel anytime?
+              </button>
+            </h3>
+            <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faqH4" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes — no contracts, no cancellation fees. This is a design demo, so there is nothing to actually cancel, but that's the policy VELVET would follow.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NEWSLETTER ===================== -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-box">
+          <h2>Ready to watch?</h2>
+          <p>Leave your email for release updates. No spam, ever.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="visually-hidden">Email address</label>
+            <input type="email" id="newsletterEmail" class="form-control" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-watch">Notify Me</button>
+          </form>
+          <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="velvet-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <a class="velvet-logo footer-logo" href="#home"><span class="logo-mark"></span>VELVET</a>
+          <p class="footer-tagline">A cinematic streaming experience, built for the love of the story.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="VELVET on X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="VELVET on Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="VELVET on YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="VELVET on TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Company</h4>
+          <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Investors</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4>
+          <ul><li><a href="#featured">Films</a></li><li><a href="#genres">Genres</a></li><li><a href="#plans">Plans</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Support</h4>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Account</a></li><li><a href="#">Devices</a></li><li><a href="#">Contact</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Legal</h4>
+          <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Licenses</a></li></ul>
+        </div>
+      </div>
+      <hr class="footer-rule" />
+      <div class="footer-bottom">
+        <p>&copy; 2026 VELVET. This is a portfolio demo project and is not affiliated with any streaming provider.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODALS ===================== -->
+  <div class="modal fade velvet-modal" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <img src="https://picsum.photos/seed/velvet-hero-main/700/389" class="modal-img" alt="The Hour of Quiet Fire — key art" loading="lazy" decoding="async" />
+        <div class="modal-body">
+          <h3 id="infoModalLabel">The Hour of Quiet Fire</h3>
+          <div class="hero-meta mb-3">
+            <span class="badge-match">98% Match</span><span>2026</span><span class="badge-age">16+</span><span>2h 11m</span>
+          </div>
+          <p>A retired cryptographer is pulled back into the shadows of her own past when a message she encoded
+            thirty years ago resurfaces — and someone is willing to kill for the key. A slow-burn thriller about
+            memory, debt, and the codes we carry.</p>
+          <p class="modal-cast"><strong>Genre:</strong> Thriller, Drama &nbsp;·&nbsp; <strong>Director:</strong> A. Marlowe</p>
+          <button class="btn btn-watch mt-2" type="button"><i class="fa-solid fa-play"></i> Watch Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade velvet-modal" id="movieModal" tabindex="-1" aria-labelledby="movieModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" id="movieModalContent">
+        <!-- populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for favorites / notices -->
+  <div class="velvet-toast" id="velvetToast" role="status" aria-live="polite"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/animation.js"></script>
+</body>
+</html>

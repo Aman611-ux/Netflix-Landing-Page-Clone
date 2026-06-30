@@ -1,0 +1,93 @@
+/* =====================================================
+   VELVET — Animations
+   ===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Curtain reveal sequence */
+  .curtain-overlay.opening .curtain-left {
+    animation: curtainLeft 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+  }
+  .curtain-overlay.opening .curtain-right {
+    animation: curtainRight 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+  }
+  .curtain-overlay.opening .curtain-mark {
+    animation: markFade 0.6s ease forwards;
+  }
+  @keyframes curtainLeft { to { transform: translateX(-100%); } }
+  @keyframes curtainRight { to { transform: translateX(100%); } }
+  @keyframes markFade {
+    0% { opacity: 1; }
+    60% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Fade-up entrance for hero text */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .fade-up:nth-child(1) { animation-delay: 1.5s; }
+  .fade-up:nth-child(2) { animation-delay: 1.65s; }
+  .fade-up:nth-child(3) { animation-delay: 1.8s; }
+  .fade-up:nth-child(4) { animation-delay: 1.95s; }
+  .fade-up:nth-child(5) { animation-delay: 2.1s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll-reveal for sections */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Button ripple */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    transform: scale(0);
+    animation: rippleAnim 0.6s ease-out;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(2.6); opacity: 0; }
+  }
+
+  /* Toast pop */
+  @keyframes toastPop {
+    0% { transform: translateX(-50%) translateY(20px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  }
+}
+
+/* Respect reduced motion: disable everything heavy */
+@media (prefers-reduced-motion: reduce) {
+  .curtain-overlay { display: none; }
+  .hero-bg { animation: none; }
+  .fade-up { opacity: 1; transform: none; animation: none; }
+  .reveal-on-scroll { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}

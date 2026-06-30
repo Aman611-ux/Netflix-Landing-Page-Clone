@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix — Cinematic Streaming, Reimagined</title>
+  <meta name="description" content="Netflix is a premium streaming platform for original films and series. Curtain rises on a new way to watch — no clutter, just cinema." />
+  <meta name="keywords" content="streaming, movies, series, cinema, Netflix, watch online" />
+  <meta name="author" content="Netflix" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Netflix — Cinematic Streaming, Reimagined" />
+  <meta property="og:description" content="A premium streaming platform for original films and series. The curtain rises on a new way to watch." />
+  <meta property="og:image" content="https://picsum.photos/seed/velvet-hero/1200/630" />
+  <meta property="og:url" content="https://www.velvet-stream.example/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Netflix — Cinematic Streaming, Reimagined" />
+  <meta name="twitter:description" content="A premium streaming platform for original films and series." />
+  <meta name="twitter:image" content="https://picsum.photos/seed/velvet-hero/1200/630" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E50914'/%3E%3C/svg%3E" />
+
+  <!-- Speed up image loading -->
+  <link rel="preconnect" href="https://picsum.photos" crossorigin />
+  <link rel="preconnect" href="https://i.picsum.photos" crossorigin />
+  <link rel="dns-prefetch" href="https://picsum.photos" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Custom CSS (inlined for single-file portability) -->
+  <style>
+/* =====================================================
+   VELVET — Core Stylesheet
+   Token system, layout, and component styles
+   ===================================================== */
+
+:root {
+  /* Color tokens */
+  --bg: #0B0B0B;
+  --surface: #161616;
+  --card: #1F1F1F;
+  --primary: #E50914;
+  --accent: #B20710;
+  --text: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --border: #2D2D2D;
+
+  /* Derived */
+  --primary-glow: rgba(229, 9, 20, 0.35);
+  --glass-bg: rgba(22, 22, 22, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Type */
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --nav-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition-fast: 0.2s ease;
+  --transition-med: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.02em; margin: 0; }
+
+::selection { background: var(--primary); color: #fff; }
+
+/* Visible focus state for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.movie-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 18px;
+  z-index: 2000;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* =================== SCROLL PROGRESS =================== */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  z-index: 1100;
+  transition: width 0.1s linear;
+}
+
+/* =================== CURTAIN REVEAL (signature) =================== */
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+}
+.curtain-panel {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background:
+    repeating-linear-gradient(90deg,
+      #120505 0px, #1a0808 18px, #0c0303 36px),
+    linear-gradient(180deg, #1a0606 0%, #0a0202 100%);
+  box-shadow: inset 0 0 120px rgba(0,0,0,0.6);
+}
+.curtain-left { left: 0; }
+.curtain-right { right: 0; }
+.curtain-mark {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 0.25em;
+  color: var(--primary);
+  text-shadow: 0 0 40px var(--primary-glow);
+}
+
+/* =================== NAVIGATION =================== */
+.velvet-nav {
+  height: var(--nav-height);
+  background: rgba(11, 11, 11, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.velvet-nav.scrolled {
+  background: rgba(11, 11, 11, 0.92);
+  border-bottom-color: var(--border);
+}
+.velvet-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-mark {
+  width: 14px; height: 22px;
+  background: var(--primary);
+  border-radius: 2px 8px 2px 8px;
+  display: inline-block;
+}
+.navbar-nav .nav-link {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.5rem 1rem !important;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus-visible { color: var(--text); }
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 1rem; right: 1rem; bottom: 0.2rem;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+.navbar-nav .nav-link:hover::after { transform: scaleX(1); }
+
+.search-form { position: relative; }
+.search-icon {
+  position: absolute;
+  left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.search-input {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  padding-left: 38px !important;
+  border-radius: 999px !important;
+  width: 230px;
+  font-size: 0.88rem;
+}
+.search-input::placeholder { color: var(--text-secondary); }
+.search-input:focus { box-shadow: 0 0 0 3px var(--primary-glow) !important; border-color: var(--primary) !important; }
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  max-height: 360px;
+  overflow-y: auto;
+  display: none;
+  z-index: 1200;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+}
+.search-results.show { display: block; }
+.search-result-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover, .search-result-item:focus-visible { background: var(--surface); }
+.search-result-item img { width: 36px; height: 50px; object-fit: cover; border-radius: 4px; }
+.search-result-meta { font-size: 0.78rem; color: var(--text-secondary); }
+.search-empty { padding: 14px; color: var(--text-secondary); font-size: 0.85rem; text-align: center; }
+
+.btn-velvet-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+.btn-velvet-outline:hover { background: var(--text); color: var(--bg); }
+
+/* =================== HERO =================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: heroZoom 22s ease-in-out infinite alternate;
+}
+.hero-bg {
+  position: absolute;
+  inset: -5%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+.hero-gradient {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, var(--bg) 2%, rgba(11,11,11,0.2) 45%, rgba(11,11,11,0.55) 100%),
+    linear-gradient(90deg, rgba(11,11,11,0.85) 0%, rgba(11,11,11,0.2) 55%, rgba(11,11,11,0.7) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 7rem;
+  max-width: 720px;
+}
+.hero-eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.hero-title {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 0.98;
+  margin-bottom: 1rem;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.badge-match { color: #4ADE80; font-weight: 600; }
+.badge-age, .badge-hd {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin-bottom: 1.6rem;
+  max-width: 600px;
+}
+.hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.btn-watch {
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  font-weight: 700;
+  padding: 0.75rem 1.8rem;
+  border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.btn-watch:hover { background: #e6e6e6; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,255,255,0.12); }
+
+.btn-info-outline {
+  background: rgba(115, 115, 115, 0.4);
+  color: var(--text);
+  border: none;
+  font-weight: 600;
+  padding: 0.75rem 1.6rem;
+  border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 10px;
+  backdrop-filter: blur(8px);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.btn-info-outline:hover { background: rgba(115,115,115,0.6); transform: translateY(-2px); }
+
+.btn-icon-circle {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(115,115,115,0.3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all var(--transition-fast);
+}
+.btn-icon-circle:hover { border-color: var(--text); }
+.btn-icon-circle.is-active i { font-weight: 900; color: var(--primary); }
+.btn-icon-circle.is-active i::before { font-family: "Font Awesome 6 Free"; font-weight: 900; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: none; border: none; color: var(--text-secondary);
+  font-size: 1.3rem;
+  z-index: 2;
+  animation: bounce 2.2s infinite;
+}
+
+/* =================== RAIL SECTIONS =================== */
+.rail-section { padding: 2.6rem 0; }
+.rail-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  margin-bottom: 1.1rem;
+}
+.rail-header h2 {
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 10px;
+}
+.trending-icon { color: var(--primary); font-size: 1.2rem; }
+
+.rail-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.filter-chip:hover { color: var(--text); border-color: var(--text-secondary); }
+.filter-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 10px 4px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.rail::-webkit-scrollbar { height: 8px; }
+.rail::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+.rail::-webkit-scrollbar-track { background: transparent; }
+
+/* =================== MOVIE CARD =================== */
+.movie-card {
+  position: relative;
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--card);
+  cursor: pointer;
+  transition: transform var(--transition-med), box-shadow var(--transition-med), z-index 0s;
+  will-change: transform;
+}
+.movie-card .poster-wrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+.movie-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-med);
+}
+.movie-card:hover,
+.movie-card:focus-visible {
+  transform: translateY(-10px) scale(1.045);
+  z-index: 5;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.55), 0 0 0 1px var(--border);
+}
+.movie-card:hover img { transform: scale(1.08); }
+
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11,11,11,0) 35%, rgba(11,11,11,0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.movie-card:hover .card-overlay,
+.movie-card:focus-visible .card-overlay { opacity: 1; }
+
+.card-progress-track {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+}
+.card-progress-fill { height: 100%; background: var(--primary); }
+
+.card-top-actions {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; gap: 6px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.movie-card:hover .card-top-actions,
+.movie-card:focus-visible .card-top-actions { opacity: 1; }
+.card-fav-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(11,11,11,0.7);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  backdrop-filter: blur(6px);
+}
+.card-fav-btn.is-fav { color: var(--primary); border-color: var(--primary); }
+
+.card-play-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast);
+}
+.movie-card:hover .card-play-btn { transform: scale(1.08); }
+
+.card-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.card-meta {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+.card-rating { color: #FFC857; }
+.card-genre-pill {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  padding: 8px 12px 0;
+}
+
+/* Loading skeleton */
+.skeleton-card {
+  flex: 0 0 220px;
+  aspect-ratio: 2/3;
+  border-radius: var(--radius-md);
+  background: linear-gradient(110deg, var(--surface) 8%, var(--card) 18%, var(--surface) 33%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* =================== GENRES =================== */
+.genres-section { padding: 2.6rem 0 3.5rem; }
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.genre-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 110px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+.genre-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.genre-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--primary-glow), transparent 60%);
+  opacity: 0.5;
+}
+.genre-card span {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+}
+
+/* =================== PLANS =================== */
+.plans-section { padding: 5rem 0; background: var(--surface); }
+.section-eyebrow {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.section-sub { color: var(--text-secondary); }
+.plan-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 1.8rem;
+  height: 100%;
+  position: relative;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+.plan-card:hover { transform: translateY(-6px); border-color: var(--text-secondary); }
+.plan-featured {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, rgba(229,9,20,0.08), var(--card) 40%);
+}
+.plan-tag {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.plan-card h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.plan-price { font-size: 2.4rem; font-weight: 800; font-family: var(--font-body); margin-bottom: 1.4rem; }
+.plan-price span { font-size: 1rem; color: var(--text-secondary); font-weight: 500; }
+.plan-features { list-style: none; padding: 0; margin: 0 0 1.6rem; color: var(--text-secondary); }
+.plan-features li { padding: 6px 0; font-size: 0.92rem; }
+.plan-features i { color: var(--primary); margin-right: 8px; }
+
+/* =================== FAQ =================== */
+.faq-section { padding: 5rem 0; }
+.velvet-accordion .accordion-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+.velvet-accordion .accordion-button {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: none !important;
+}
+.velvet-accordion .accordion-button:not(.collapsed) { color: var(--primary); }
+.velvet-accordion .accordion-button::after { filter: invert(1); }
+.velvet-accordion .accordion-body { color: var(--text-secondary); line-height: 1.6; }
+
+/* =================== NEWSLETTER =================== */
+.newsletter-section { padding: 5rem 0; }
+.newsletter-box {
+  background: linear-gradient(135deg, var(--card), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 3.2rem 2rem;
+  text-align: center;
+}
+.newsletter-box h2 { font-size: 2.2rem; margin-bottom: 0.6rem; }
+.newsletter-box p { color: var(--text-secondary); margin-bottom: 1.6rem; }
+.newsletter-form {
+  display: flex; gap: 10px; max-width: 460px; margin: 0 auto;
+  flex-wrap: wrap; justify-content: center;
+}
+.newsletter-form input {
+  flex: 1; min-width: 220px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+}
+.newsletter-form input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+.newsletter-status { margin-top: 1rem; color: #4ADE80; font-size: 0.9rem; min-height: 1.2em; }
+.newsletter-status.error { color: var(--primary); }
+
+/* =================== FOOTER =================== */
+.velvet-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 4rem 0 2rem; }
+.footer-logo { margin-bottom: 0.8rem; display: inline-flex; }
+.footer-tagline { color: var(--text-secondary); font-size: 0.9rem; max-width: 280px; }
+.footer-social { display: flex; gap: 14px; margin-top: 1.2rem; }
+.footer-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+.footer-social a:hover { color: var(--text); border-color: var(--text); }
+.velvet-footer h4 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.velvet-footer ul { list-style: none; padding: 0; margin: 0; }
+.velvet-footer ul li { margin-bottom: 0.6rem; }
+.velvet-footer ul li a { color: var(--text-secondary); font-size: 0.88rem; transition: color var(--transition-fast); }
+.velvet-footer ul li a:hover { color: var(--primary); }
+.footer-rule { border-color: var(--border); margin: 2.6rem 0 1.6rem; opacity: 1; }
+.footer-bottom p { color: var(--text-secondary); font-size: 0.8rem; margin: 0; text-align: center; }
+
+/* =================== MODALS / TOAST =================== */
+.velvet-modal .modal-content {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+.velvet-modal .modal-img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
+.velvet-modal .modal-body { padding: 1.8rem; }
+.velvet-modal .btn-close { position: absolute; top: 14px; right: 14px; z-index: 5; opacity: 1; }
+.modal-cast { color: var(--text-secondary); font-size: 0.88rem; }
+
+.velvet-toast {
+  position: fixed;
+  bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-med);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+.velvet-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+/* =====================================================
+   VELVET — Animations
+   ===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Curtain reveal sequence */
+  .curtain-overlay.opening .curtain-left {
+    animation: curtainLeft 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+  }
+  .curtain-overlay.opening .curtain-right {
+    animation: curtainRight 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+  }
+  .curtain-overlay.opening .curtain-mark {
+    animation: markFade 0.6s ease forwards;
+  }
+  @keyframes curtainLeft { to { transform: translateX(-100%); } }
+  @keyframes curtainRight { to { transform: translateX(100%); } }
+  @keyframes markFade {
+    0% { opacity: 1; }
+    60% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Fade-up entrance for hero text */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .fade-up:nth-child(1) { animation-delay: 1.5s; }
+  .fade-up:nth-child(2) { animation-delay: 1.65s; }
+  .fade-up:nth-child(3) { animation-delay: 1.8s; }
+  .fade-up:nth-child(4) { animation-delay: 1.95s; }
+  .fade-up:nth-child(5) { animation-delay: 2.1s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll-reveal for sections */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Button ripple */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    transform: scale(0);
+    animation: rippleAnim 0.6s ease-out;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(2.6); opacity: 0; }
+  }
+
+  /* Toast pop */
+  @keyframes toastPop {
+    0% { transform: translateX(-50%) translateY(20px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  }
+}
+
+/* Respect reduced motion: disable everything heavy */
+@media (prefers-reduced-motion: reduce) {
+  .curtain-overlay { display: none; }
+  .hero-bg { animation: none; }
+  .fade-up { opacity: 1; transform: none; animation: none; }
+  .reveal-on-scroll { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+
+/* =====================================================
+   VELVET — Responsive Rules
+   ===================================================== */
+
+/* Ultra-wide */
+@media (min-width: 1800px) {
+  .hero-content { max-width: 860px; }
+  .movie-card { flex-basis: 250px; }
+}
+
+/* Laptop */
+@media (max-width: 1199.98px) {
+  .hero-title { font-size: clamp(2.4rem, 6vw, 4rem); }
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .movie-card { flex: 0 0 180px; }
+  .skeleton-card { flex-basis: 180px; }
+  .hero { min-height: 92vh; }
+  .hero-content { padding-bottom: 5rem; }
+  .search-input { width: 180px; }
+  .rail-header { flex-direction: column; align-items: flex-start; }
+  .genre-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  :root { --nav-height: 64px; }
+  .hero { min-height: 86vh; align-items: flex-end; }
+  .hero-title { font-size: clamp(2rem, 9vw, 3rem); }
+  .hero-desc { font-size: 0.92rem; }
+  .hero-actions .btn-watch,
+  .hero-actions .btn-info-outline { padding: 0.65rem 1.2rem; font-size: 0.9rem; }
+  .movie-card { flex: 0 0 145px; }
+  .skeleton-card { flex-basis: 145px; }
+  .card-title { font-size: 0.8rem; }
+  .rail-section { padding: 1.8rem 0; }
+  .plans-section, .faq-section, .newsletter-section { padding: 3.2rem 0; }
+  .newsletter-box { padding: 2.2rem 1.2rem; }
+  .newsletter-box h2 { font-size: 1.7rem; }
+  .search-form { order: 3; width: 100%; margin: 0.6rem 0; }
+  .search-input { width: 100%; }
+  .velvet-nav .navbar-collapse { background: var(--surface); margin-top: 10px; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); }
+}
+
+/* Landscape phones */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 130vh; }
+  .hero-content { padding-bottom: 3rem; }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  .movie-card { flex: 0 0 130px; }
+  .skeleton-card { flex-basis: 130px; }
+  .genre-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Curtain Reveal Overlay (signature load animation) -->
+  <div class="curtain-overlay" id="curtainOverlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-mark">Netflix</div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg velvet-nav fixed-top" id="mainNav" aria-label="Primary navigation">
+      <div class="container-fluid px-3 px-lg-5">
+        <a class="navbar-brand velvet-logo" href="#main-content">
+          <span class="logo-mark"></span>Netflix
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars text-white"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#featured">Films</a></li>
+            <li class="nav-item"><a class="nav-link" href="#genres">Genres</a></li>
+            <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+          <form class="d-flex search-form" role="search" id="searchForm" autocomplete="off">
+            <label for="searchInput" class="visually-hidden">Search titles</label>
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input class="form-control search-input" type="search" id="searchInput"
+                   placeholder="Search titles, genres..." aria-label="Search titles" />
+            <div id="searchResults" class="search-results" role="listbox" aria-label="Search results"></div>
+          </form>
+          <button class="btn btn-velvet-outline ms-lg-3 mt-3 mt-lg-0" type="button">Sign In</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero" aria-label="Featured title">
+      <div class="hero-bg-wrap">
+        <div class="hero-bg" id="heroBg" style="background-image:url('https://picsum.photos/seed/velvet-hero-main/1280/720');"></div>
+      </div>
+      <div class="hero-gradient"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow fade-up">Netflix ORIGINAL FILM</p>
+        <h1 class="hero-title fade-up">The Hour of Quiet Fire</h1>
+        <div class="hero-meta fade-up">
+          <span class="badge-match">98% Match</span>
+          <span>2026</span>
+          <span class="badge-age">16+</span>
+          <span>2h 11m</span>
+          <span class="badge-hd">4K HDR</span>
+        </div>
+        <p class="hero-desc fade-up">A retired cryptographer is pulled back into the shadows of her own past
+          when a message she encoded thirty years ago resurfaces — and someone is willing to kill for the key.</p>
+        <div class="hero-actions fade-up">
+          <button class="btn btn-watch" type="button"><i class="fa-solid fa-play"></i> Watch Now</button>
+          <button class="btn btn-info-outline" type="button" data-bs-toggle="modal" data-bs-target="#infoModal">
+            <i class="fa-solid fa-circle-info"></i> More Info</button>
+          <button class="btn btn-icon-circle" type="button" aria-label="Add to favorites" data-fav-toggle>
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+      </div>
+      <button class="scroll-hint" type="button" aria-label="Scroll to browse" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </section>
+
+    <!-- ===================== FEATURED MOVIES ===================== -->
+    <section id="featured" class="rail-section" aria-labelledby="featured-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header">
+          <h2 id="featured-heading">Featured Films</h2>
+        </div>
+        <div class="rail" id="railFeatured" tabindex="0" aria-label="Featured films, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TRENDING NOW ===================== -->
+    <section class="rail-section" aria-labelledby="trending-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header">
+          <h2 id="trending-heading"><i class="fa-solid fa-fire trending-icon"></i> Trending Now</h2>
+          <div class="rail-filters" role="tablist" aria-label="Trending filter">
+            <button class="filter-chip active" data-filter="trending" data-scope="trending" type="button">All</button>
+            <button class="filter-chip" data-filter="genre" data-value="Drama" data-scope="trending" type="button">Drama</button>
+            <button class="filter-chip" data-filter="genre" data-value="Sci-Fi" data-scope="trending" type="button">Sci-Fi</button>
+            <button class="filter-chip" data-filter="genre" data-value="Thriller" data-scope="trending" type="button">Thriller</button>
+          </div>
+        </div>
+        <div class="rail" id="railTrending" tabindex="0" aria-label="Trending titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== POPULAR MOVIES ===================== -->
+    <section class="rail-section" aria-labelledby="popular-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="popular-heading">Popular on VELVET</h2></div>
+        <div class="rail" id="railPopular" tabindex="0" aria-label="Popular titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TOP RATED ===================== -->
+    <section class="rail-section" aria-labelledby="top-rated-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="top-rated-heading"><i class="fa-solid fa-star trending-icon"></i> Top Rated</h2></div>
+        <div class="rail" id="railTopRated" tabindex="0" aria-label="Top rated titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTINUE WATCHING ===================== -->
+    <section class="rail-section" aria-labelledby="continue-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="continue-heading">Continue Watching</h2></div>
+        <div class="rail" id="railContinue" tabindex="0" aria-label="Continue watching, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== RECENTLY ADDED ===================== -->
+    <section class="rail-section" aria-labelledby="recent-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="recent-heading">Recently Added</h2></div>
+        <div class="rail" id="railRecent" tabindex="0" aria-label="Recently added titles, scrollable"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GENRES ===================== -->
+    <section id="genres" class="genres-section" aria-labelledby="genres-heading">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="rail-header"><h2 id="genres-heading">Browse by Genre</h2></div>
+        <div class="genre-grid" id="genreGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== SUBSCRIPTION PLANS ===================== -->
+    <section id="plans" class="plans-section" aria-labelledby="plans-heading">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow">Membership</p>
+          <h2 id="plans-heading">Choose your seat</h2>
+          <p class="section-sub">Cancel anytime. No commitments, no fine print.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="plan-card">
+              <h3>Balcony</h3>
+              <p class="plan-price">$8<span>/mo</span></p>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> HD available</li>
+                <li><i class="fa-solid fa-check"></i> Watch on 1 device</li>
+                <li><i class="fa-solid fa-check"></i> Unlimited films &amp; series</li>
+              </ul>
+              <button class="btn btn-velvet-outline w-100" type="button">Select (Demo)</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="plan-card plan-featured">
+              <span class="plan-tag">Most Popular</span>
+              <h3>Orchestra</h3>
+              <p class="plan-price">$14<span>/mo</span></p>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> Full HD available</li>
+                <li><i class="fa-solid fa-check"></i> Watch on 2 devices</li>
+                <li><i class="fa-solid fa-check"></i> Downloads included</li>
+              </ul>
+              <button class="btn btn-watch w-100" type="button">Select (Demo)</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="plan-card">
+              <h3>Private Box</h3>
+              <p class="plan-price">$20<span>/mo</span></p>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> 4K + HDR available</li>
+                <li><i class="fa-solid fa-check"></i> Watch on 4 devices</li>
+                <li><i class="fa-solid fa-check"></i> Spatial audio</li>
+              </ul>
+              <button class="btn btn-velvet-outline w-100" type="button">Select (Demo)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow">Questions</p>
+          <h2 id="faq-heading">Before the lights go down</h2>
+        </div>
+        <div class="accordion velvet-accordion" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH1">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                What is VELVET?
+              </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faqH1" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Netflix is a streaming destination for original films and series, built around a single idea: fewer distractions, better stories. This is a portfolio demo and not a real subscription service.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                How much does VELVET cost?
+              </button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faqH2" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Plans range from $8–$20 a month in this demo. No payment is ever collected — every "Select" button here is illustrative only.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                Where can I watch?
+              </button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faqH3" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Anywhere this page loads — VELVET is fully responsive across desktop, tablet, and mobile, with layouts tuned for each.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqH4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                Can I cancel anytime?
+              </button>
+            </h3>
+            <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faqH4" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes — no contracts, no cancellation fees. This is a design demo, so there is nothing to actually cancel, but that's the policy VELVET would follow.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NEWSLETTER ===================== -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-box">
+          <h2>Ready to watch?</h2>
+          <p>Leave your email for release updates. No spam, ever.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="visually-hidden">Email address</label>
+            <input type="email" id="newsletterEmail" class="form-control" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-watch">Notify Me</button>
+          </form>
+          <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="velvet-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <a class="velvet-logo footer-logo" href="#home"><span class="logo-mark"></span>Netflix</a>
+          <p class="footer-tagline">A cinematic streaming experience, built for the love of the story.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Netflix on X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Netflix on Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Netflix on YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Netflix on TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Company</h4>
+          <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Investors</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4>
+          <ul><li><a href="#featured">Films</a></li><li><a href="#genres">Genres</a></li><li><a href="#plans">Plans</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Support</h4>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Account</a></li><li><a href="#">Devices</a></li><li><a href="#">Contact</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Legal</h4>
+          <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Licenses</a></li></ul>
+        </div>
+      </div>
+      <hr class="footer-rule" />
+      <div class="footer-bottom">
+        <p>&copy; 2026 Netflix. This is a portfolio demo project and is not affiliated with any streaming provider.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODALS ===================== -->
+  <div class="modal fade velvet-modal" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <img src="https://picsum.photos/seed/velvet-hero-main/700/389" class="modal-img" alt="The Hour of Quiet Fire — key art" loading="lazy" decoding="async" />
+        <div class="modal-body">
+          <h3 id="infoModalLabel">The Hour of Quiet Fire</h3>
+          <div class="hero-meta mb-3">
+            <span class="badge-match">98% Match</span><span>2026</span><span class="badge-age">16+</span><span>2h 11m</span>
+          </div>
+          <p>A retired cryptographer is pulled back into the shadows of her own past when a message she encoded
+            thirty years ago resurfaces — and someone is willing to kill for the key. A slow-burn thriller about
+            memory, debt, and the codes we carry.</p>
+          <p class="modal-cast"><strong>Genre:</strong> Thriller, Drama &nbsp;·&nbsp; <strong>Director:</strong> A. Marlowe</p>
+          <button class="btn btn-watch mt-2" type="button"><i class="fa-solid fa-play"></i> Watch Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade velvet-modal" id="movieModal" tabindex="-1" aria-labelledby="movieModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" id="movieModalContent">
+        <!-- populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for favorites / notices -->
+  <div class="velvet-toast" id="velvetToast" role="status" aria-live="polite"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS (inlined for single-file portability) -->
+  <script>
+/* =====================================================
+   VELVET — app.js
+   Core data + rendering + interactions
+   "use strict" — no eval, no innerHTML with user input,
+   no inline handlers beyond safe internal callbacks.
+   ===================================================== */
+'use strict';
+
+(function () {
+
+  /* ---------------- DATA (original, fictional titles only) ---------------- */
+  const MOVIES = [
+    { id: 1,  title: 'The Hour of Quiet Fire', genre: 'Thriller', year: 2026, rating: 8.9, duration: '2h 11m', seed: 'velvet-hero-main', tags: ['featured','trending','topRated'] },
+    { id: 2,  title: 'Glass Orchard',          genre: 'Drama',    year: 2025, rating: 8.4, duration: '1h 58m', seed: 'glass-orchard', tags: ['featured','popular'] },
+    { id: 3,  title: 'Nine Red Moons',         genre: 'Sci-Fi',   year: 2026, rating: 9.1, duration: '2h 24m', seed: 'nine-red-moons', tags: ['featured','trending','topRated'] },
+    { id: 4,  title: 'Paper Lanterns',         genre: 'Romance',  year: 2024, rating: 7.8, duration: '1h 47m', seed: 'paper-lanterns', tags: ['featured','recent'] },
+    { id: 5,  title: 'The Last Cartographer',  genre: 'Drama',    year: 2025, rating: 8.6, duration: '2h 05m', seed: 'last-cartographer', tags: ['featured','popular','topRated'] },
+    { id: 6,  title: 'Static & Salt',          genre: 'Horror',   year: 2026, rating: 7.6, duration: '1h 39m', seed: 'static-salt', tags: ['featured','trending'] },
+    { id: 7,  title: 'Iron Larkspur',          genre: 'Action',   year: 2025, rating: 8.2, duration: '2h 16m', seed: 'iron-larkspur', tags: ['trending','popular'] },
+    { id: 8,  title: 'Quiet Frequencies',      genre: 'Sci-Fi',   year: 2024, rating: 8.0, duration: '1h 52m', seed: 'quiet-frequencies', tags: ['trending','recent'] },
+    { id: 9,  title: 'Borrowed Constellations',genre: 'Drama',    year: 2026, rating: 8.8, duration: '2h 02m', seed: 'borrowed-constellations', tags: ['trending','topRated'] },
+    { id: 10, title: 'The Marigold Hour',      genre: 'Comedy',   year: 2025, rating: 7.4, duration: '1h 41m', seed: 'marigold-hour', tags: ['trending','popular'] },
+    { id: 11, title: 'Hollow Harbor',          genre: 'Thriller', year: 2024, rating: 8.1, duration: '2h 09m', seed: 'hollow-harbor', tags: ['popular'] },
+    { id: 12, title: 'Sundown Atlas',          genre: 'Action',   year: 2025, rating: 7.9, duration: '2h 14m', seed: 'sundown-atlas', tags: ['popular','recent'] },
+    { id: 13, title: 'The Cinder Choir',       genre: 'Drama',    year: 2026, rating: 8.5, duration: '1h 56m', seed: 'cinder-choir', tags: ['popular','topRated'] },
+    { id: 14, title: 'Wildglass',              genre: 'Fantasy',  year: 2025, rating: 8.3, duration: '2h 18m', seed: 'wildglass', tags: ['popular'] },
+    { id: 15, title: 'Eleven Empty Chairs',    genre: 'Drama',    year: 2024, rating: 8.7, duration: '2h 01m', seed: 'eleven-empty-chairs', tags: ['popular','topRated'] },
+    { id: 16, title: 'Velvet Static',          genre: 'Sci-Fi',   year: 2026, rating: 9.0, duration: '2h 20m', seed: 'velvet-static', tags: ['topRated','recent'] },
+    { id: 17, title: 'The Long Defrost',       genre: 'Drama',    year: 2025, rating: 8.6, duration: '1h 49m', seed: 'long-defrost', tags: ['topRated'] },
+    { id: 18, title: 'Knife & Marrow',         genre: 'Thriller', year: 2024, rating: 8.4, duration: '2h 07m', seed: 'knife-marrow', tags: ['topRated'] },
+    { id: 19, title: 'Salt Cathedral',         genre: 'Fantasy',  year: 2026, rating: 8.9, duration: '2h 31m', seed: 'salt-cathedral', tags: ['topRated','recent'] },
+    { id: 20, title: 'A Brief History of Rain',genre: 'Documentary', year: 2025, rating: 8.2, duration: '1h 33m', seed: 'brief-history-rain', tags: ['topRated'] },
+    { id: 21, title: 'Continue: Foxglove S2',  genre: 'Drama',    year: 2026, rating: 8.5, duration: 'Ep. 6 · 42m', seed: 'foxglove', tags: ['continue'], progress: 64 },
+    { id: 22, title: 'Continue: Static & Salt',genre: 'Horror',   year: 2026, rating: 7.6, duration: '1h 39m', seed: 'static-salt', tags: ['continue'], progress: 22 },
+    { id: 23, title: 'Continue: Nine Red Moons',genre: 'Sci-Fi',  year: 2026, rating: 9.1, duration: '2h 24m', seed: 'nine-red-moons', tags: ['continue'], progress: 88 },
+    { id: 24, title: 'Continue: The Marigold Hour', genre: 'Comedy', year: 2025, rating: 7.4, duration: '1h 41m', seed: 'marigold-hour', tags: ['continue'], progress: 41 },
+    { id: 25, title: 'Paper Lanterns',         genre: 'Romance',  year: 2024, rating: 7.8, duration: '1h 47m', seed: 'paper-lanterns', tags: ['recent'] },
+    { id: 26, title: 'Quiet Frequencies',      genre: 'Sci-Fi',   year: 2024, rating: 8.0, duration: '1h 52m', seed: 'quiet-frequencies', tags: ['recent'] },
+    { id: 27, title: 'Salt Cathedral',         genre: 'Fantasy',  year: 2026, rating: 8.9, duration: '2h 31m', seed: 'salt-cathedral', tags: ['recent'] },
+    { id: 28, title: 'Velvet Static',          genre: 'Sci-Fi',   year: 2026, rating: 9.0, duration: '2h 20m', seed: 'velvet-static', tags: ['recent'] },
+    { id: 29, title: 'Sundown Atlas',          genre: 'Action',   year: 2025, rating: 7.9, duration: '2h 14m', seed: 'sundown-atlas', tags: ['recent'] },
+    { id: 30, title: 'Foxglove (Series)',      genre: 'Drama',    year: 2026, rating: 8.5, duration: '3 Seasons', seed: 'foxglove', tags: ['recent','trending'] },
+  ];
+
+  const GENRES = ['Drama','Sci-Fi','Thriller','Comedy','Horror','Romance','Action','Fantasy','Documentary','Animation'];
+
+  const FAVORITES = new Set();
+
+  /* ---------------- Helpers ---------------- */
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function posterURL(seed, w, h) {
+    return `https://picsum.photos/seed/${encodeURIComponent(seed)}/${w}/${h}`;
+  }
+
+  function uniqueByTitle(list) {
+    const seen = new Set();
+    return list.filter(m => {
+      if (seen.has(m.title)) return false;
+      seen.add(m.title);
+      return true;
+    });
+  }
+
+  /* ---------------- Card rendering ---------------- */
+  function buildCard(movie) {
+    const card = document.createElement('article');
+    card.className = 'movie-card reveal-on-scroll';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${movie.title}, ${movie.genre}, ${movie.year}, rated ${movie.rating}`);
+    card.dataset.id = movie.id;
+
+    const progressHTML = movie.progress
+      ? `<div class="card-progress-track"><div class="card-progress-fill" style="width:${movie.progress}%"></div></div>`
+      : '';
+
+    card.innerHTML = `
+      <div class="poster-wrap">
+        <img src="${posterURL(movie.seed, 300, 450)}" alt="${escapeHTML(movie.title)} poster" loading="lazy" decoding="async" width="300" height="450" />
+        <div class="card-top-actions">
+          <button class="card-fav-btn ${FAVORITES.has(movie.id) ? 'is-fav' : ''}" type="button" data-card-fav aria-label="Toggle favorite for ${escapeHTML(movie.title)}">
+            <i class="fa-${FAVORITES.has(movie.id) ? 'solid' : 'regular'} fa-heart"></i>
+          </button>
+        </div>
+        <div class="card-overlay">
+          <div class="card-play-btn"><i class="fa-solid fa-play"></i></div>
+          <div class="card-title">${escapeHTML(movie.title)}</div>
+          <div class="card-meta">
+            <span class="card-rating"><i class="fa-solid fa-star"></i> ${movie.rating}</span>
+            <span>${movie.year}</span>
+            <span>${escapeHTML(movie.duration)}</span>
+          </div>
+        </div>
+        ${progressHTML}
+      </div>
+      <div class="card-genre-pill">${escapeHTML(movie.genre)}</div>
+    `;
+
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-card-fav]')) return;
+      openMovieModal(movie);
+    });
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('[data-card-fav]')) {
+        e.preventDefault();
+        openMovieModal(movie);
+      }
+    });
+    card.querySelector('[data-card-fav]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavorite(movie, e.currentTarget);
+    });
+
+    return card;
+  }
+
+  function renderRail(containerId, movies) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = '';
+    if (!movies.length) {
+      const empty = document.createElement('p');
+      empty.className = 'search-empty';
+      empty.textContent = 'Nothing here yet.';
+      el.appendChild(empty);
+      return;
+    }
+    movies.forEach(m => el.appendChild(buildCard(m)));
+    observeReveals(el.querySelectorAll('.reveal-on-scroll'));
+  }
+
+  function renderSkeletons(containerId, count) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const sk = document.createElement('div');
+      sk.className = 'skeleton-card';
+      el.appendChild(sk);
+    }
+  }
+
+  /* ---------------- Favorites ---------------- */
+  function toggleFavorite(movie, btn) {
+    const isFav = FAVORITES.has(movie.id);
+    if (isFav) {
+      FAVORITES.delete(movie.id);
+      btn.classList.remove('is-fav');
+      btn.querySelector('i').className = 'fa-regular fa-heart';
+      showToast(`Removed "${movie.title}" from My List`);
+    } else {
+      FAVORITES.add(movie.id);
+      btn.classList.add('is-fav');
+      btn.querySelector('i').className = 'fa-solid fa-heart';
+      showToast(`Added "${movie.title}" to My List`);
+    }
+  }
+
+  /* ---------------- Hero favorite toggle ---------------- */
+  function initHeroFav() {
+    const btn = document.querySelector('[data-fav-toggle]');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('is-active');
+      const i = btn.querySelector('i');
+      const active = btn.classList.contains('is-active');
+      i.className = active ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      showToast(active ? 'Added to My List' : 'Removed from My List');
+    });
+  }
+
+  /* ---------------- Movie modal ---------------- */
+  function openMovieModal(movie) {
+    const content = document.getElementById('movieModalContent');
+    content.innerHTML = `
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      <img src="${posterURL(movie.seed, 700, 389)}" class="modal-img" alt="${escapeHTML(movie.title)} key art" loading="lazy" decoding="async" />
+      <div class="modal-body">
+        <h3>${escapeHTML(movie.title)}</h3>
+        <div class="hero-meta mb-3">
+          <span class="badge-match">${Math.round(movie.rating * 10)}% Match</span>
+          <span>${movie.year}</span>
+          <span class="badge-age">16+</span>
+          <span>${escapeHTML(movie.duration)}</span>
+        </div>
+        <p>An original VELVET production. Full synopsis available once you press play — for this demo,
+        enjoy the poster and details above.</p>
+        <p class="modal-cast"><strong>Genre:</strong> ${escapeHTML(movie.genre)}</p>
+        <button class="btn btn-watch mt-2" type="button"><i class="fa-solid fa-play"></i> Watch Now</button>
+      </div>
+    `;
+    const modalEl = document.getElementById('movieModal');
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modal.show();
+  }
+
+  /* ---------------- Genres grid ---------------- */
+  function renderGenres() {
+    const grid = document.getElementById('genreGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    GENRES.forEach(g => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'genre-card';
+      card.innerHTML = `<span>${escapeHTML(g)}</span>`;
+      card.addEventListener('click', () => {
+        document.getElementById('searchInput').value = g;
+        document.getElementById('searchInput').dispatchEvent(new Event('input'));
+        document.getElementById('searchInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- Trending filter chips ---------------- */
+  function initFilterChips() {
+    document.querySelectorAll('.filter-chip[data-scope="trending"]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip[data-scope="trending"]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        let list = MOVIES.filter(m => m.tags.includes('trending'));
+        if (filter === 'genre') {
+          list = list.filter(m => m.genre === chip.dataset.value);
+        }
+        renderRail('railTrending', uniqueByTitle(list));
+      });
+    });
+  }
+
+  /* ---------------- Toast ---------------- */
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById('velvetToast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  /* ---------------- Newsletter ---------------- */
+  function initNewsletter() {
+    const form = document.getElementById('newsletterForm');
+    const status = document.getElementById('newsletterStatus');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const value = input.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!valid) {
+        status.textContent = 'Please enter a valid email address.';
+        status.classList.add('error');
+        return;
+      }
+      status.classList.remove('error');
+      status.textContent = `Thanks — we'll notify ${value} about new releases. (Demo only, nothing was sent.)`;
+      form.reset();
+    });
+  }
+
+  /* ---------------- Nav scroll state + scroll progress ---------------- */
+  function initNavScroll() {
+    const nav = document.getElementById('mainNav');
+    const progress = document.getElementById('scrollProgress');
+    let ticking = false;
+    function update() {
+      const scrollTop = window.scrollY;
+      nav.classList.toggle('scrolled', scrollTop > 40);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = pct + '%';
+      ticking = false;
+    }
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }
+    document.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  }
+
+  /* ---------------- Reveal on scroll (IntersectionObserver) ---------------- */
+  let revealObserver;
+  function observeReveals(nodeList) {
+    if (!('IntersectionObserver' in window)) {
+      nodeList.forEach(n => n.classList.add('in-view'));
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+    }
+    nodeList.forEach(n => revealObserver.observe(n));
+  }
+
+  /* ---------------- Button ripple (event delegation, no inline JS) ---------------- */
+  function initRipple() {
+    document.querySelectorAll('.btn-watch, .btn-velvet-outline, .btn-info-outline').forEach(btn => {
+      btn.style.position = btn.style.position || 'relative';
+      btn.style.overflow = 'hidden';
+      btn.addEventListener('click', function (e) {
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+      });
+    });
+  }
+
+  /* ---------------- Init ---------------- */
+  function init() {
+    renderSkeletons('railFeatured', 6);
+    renderSkeletons('railTrending', 6);
+    renderSkeletons('railPopular', 6);
+    renderSkeletons('railTopRated', 6);
+    renderSkeletons('railContinue', 4);
+    renderSkeletons('railRecent', 6);
+
+    // Simulate a brief load for skeleton effect, then render real content
+    setTimeout(() => {
+      renderRail('railFeatured', uniqueByTitle(MOVIES.filter(m => m.tags.includes('featured'))));
+      renderRail('railTrending', uniqueByTitle(MOVIES.filter(m => m.tags.includes('trending'))));
+      renderRail('railPopular', uniqueByTitle(MOVIES.filter(m => m.tags.includes('popular'))));
+      renderRail('railTopRated', uniqueByTitle(MOVIES.filter(m => m.tags.includes('topRated'))));
+      renderRail('railContinue', MOVIES.filter(m => m.tags.includes('continue')));
+      renderRail('railRecent', uniqueByTitle(MOVIES.filter(m => m.tags.includes('recent'))));
+    }, 500);
+
+    renderGenres();
+    initFilterChips();
+    initHeroFav();
+    initNewsletter();
+    initNavScroll();
+    initRipple();
+
+    // expose for search.js
+    window.VELVET = { MOVIES, GENRES, posterURL, escapeHTML, openMovieModal, observeReveals };
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+
+})();
+
+  </script>
+  <script>
+/* =====================================================
+   VELVET — search.js
+   Live search. The raw query is NEVER inserted into the DOM;
+   it is only used to filter the trusted internal MOVIES array.
+   ===================================================== */
+'use strict';
+
+(function () {
+
+  function debounce(fn, delay) {
+    let timer = null;
+    return function (...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+  }
+
+  function renderResults(matches) {
+    const box = document.getElementById('searchResults');
+    if (!box) return;
+    box.innerHTML = '';
+
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'search-empty';
+      empty.textContent = 'No titles match your search.';
+      box.appendChild(empty);
+      box.classList.add('show');
+      return;
+    }
+
+    const { posterURL, escapeHTML, openMovieModal } = window.VELVET;
+
+    matches.slice(0, 8).forEach(movie => {
+      const item = document.createElement('div');
+      item.className = 'search-result-item';
+      item.setAttribute('role', 'option');
+      item.tabIndex = 0;
+      item.innerHTML = `
+        <img src="${posterURL(movie.seed, 72, 100)}" alt="" loading="lazy" />
+        <div>
+          <div class="card-title" style="margin-bottom:2px;">${escapeHTML(movie.title)}</div>
+          <div class="search-result-meta">${escapeHTML(movie.genre)} · ${movie.year}</div>
+        </div>
+      `;
+      const select = () => {
+        openMovieModal(movie);
+        box.classList.remove('show');
+        document.getElementById('searchInput').value = '';
+      };
+      item.addEventListener('click', select);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+      });
+      box.appendChild(item);
+    });
+
+    box.classList.add('show');
+  }
+
+  function runSearch(query) {
+    const box = document.getElementById('searchResults');
+    const trimmed = query.trim().toLowerCase();
+    if (!trimmed) {
+      box.classList.remove('show');
+      box.innerHTML = '';
+      return;
+    }
+    const { MOVIES } = window.VELVET;
+    const matches = MOVIES.filter(m =>
+      m.title.toLowerCase().includes(trimmed) ||
+      m.genre.toLowerCase().includes(trimmed)
+    );
+    // de-dupe by title for cleaner results
+    const seen = new Set();
+    const unique = matches.filter(m => {
+      if (seen.has(m.title)) return false;
+      seen.add(m.title);
+      return true;
+    });
+    renderResults(unique);
+  }
+
+  function init() {
+    const input = document.getElementById('searchInput');
+    const box = document.getElementById('searchResults');
+    if (!input || !box) return;
+
+    const debouncedSearch = debounce((val) => runSearch(val), 220);
+
+    input.addEventListener('input', (e) => {
+      debouncedSearch(e.target.value);
+    });
+
+    input.addEventListener('focus', () => {
+      if (input.value.trim()) box.classList.add('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-form')) {
+        box.classList.remove('show');
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        box.classList.remove('show');
+        input.blur();
+      }
+    });
+  }
+
+  // search.js depends on window.VELVET set up in app.js's DOMContentLoaded.
+  // Since script load order guarantees app.js runs first and both listen on
+  // DOMContentLoaded, app.js's listener (registered first) fires first.
+  document.addEventListener('DOMContentLoaded', init);
+
+})();
+
+  </script>
+  <script>
+/* =====================================================
+   VELVET — animation.js
+   Orchestrates the curtain-reveal load sequence and
+   scroll-triggered reveals for static (non-rail) sections.
+   ===================================================== */
+'use strict';
+
+(function () {
+
+  function runCurtainReveal() {
+    const overlay = document.getElementById('curtainOverlay');
+    if (!overlay) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      overlay.remove();
+      return;
+    }
+
+    // Small delay so the page has painted before the curtain parts
+    requestAnimationFrame(() => {
+      overlay.classList.add('opening');
+    });
+
+    overlay.addEventListener('animationend', (e) => {
+      if (e.target === overlay.querySelector('.curtain-left')) {
+        overlay.remove();
+      }
+    });
+
+    // Safety fallback in case animationend doesn't fire (e.g. old browsers)
+    setTimeout(() => {
+      if (overlay && overlay.parentNode) overlay.remove();
+    }, 2600);
+  }
+
+  function tagStaticSectionsForReveal() {
+    const selectors = [
+      '.genre-card',
+      '.plan-card',
+      '.velvet-accordion .accordion-item',
+      '.newsletter-box',
+      '.rail-header'
+    ];
+    const nodes = document.querySelectorAll(selectors.join(','));
+    nodes.forEach(n => n.classList.add('reveal-on-scroll'));
+    return nodes;
+  }
+
+  function initStaticReveals() {
+    const nodes = tagStaticSectionsForReveal();
+    // Wait a tick for window.VELVET (set in app.js) to exist
+    const tryObserve = () => {
+      if (window.VELVET && window.VELVET.observeReveals) {
+        window.VELVET.observeReveals(nodes);
+      } else {
+        setTimeout(tryObserve, 60);
+      }
+    };
+    tryObserve();
+  }
+
+  function initHeroParallax() {
+    const heroBg = document.getElementById('heroBg');
+    const hero = document.querySelector('.hero');
+    if (!heroBg || !hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+    function update() {
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom >= 0 && rect.top <= window.innerHeight) {
+        const offset = window.scrollY * 0.25;
+        heroBg.style.transform = `translateY(${offset}px)`;
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    runCurtainReveal();
+    initStaticReveals();
+    initHeroParallax();
+  });
+
+})();
+
+  </script>
+</body>
+</html>
